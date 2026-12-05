@@ -34,11 +34,13 @@ jobs:
         run: |
           npm install
           npx cap add android
+          cp -r icons/res/* android/app/src/main/res/
+          printf '<?xml version="1.0" encoding="utf-8"?><resources><color name="ic_launcher_background">#0B0618</color></resources>' > android/app/src/main/res/values/ic_launcher_background.xml
+          sed -i 's#<application#<uses-permission android:name="android.permission.VIBRATE"/>\n    <application#' android/app/src/main/AndroidManifest.xml
           npx cap sync android
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
-
       - uses: actions/upload-artifact@v4
         with:
           name: AitLife11-apk
